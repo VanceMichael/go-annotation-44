@@ -80,12 +80,11 @@ func (l *Lab) RunBatch(samples []model.Sample) ([]Result, error) {
 			defer func() { <-sem }()
 
 			if s.Priority {
-				// 加急样本走快速通道，检测完立刻登记结果并提前收工。
+				// 加急样本走快速通道，检测完立刻登记结果。
 				r := assay(s)
 				mu.Lock()
 				out = append(out, r)
 				mu.Unlock()
-				wg.Done()
 				return
 			}
 
